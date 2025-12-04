@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لعبة كريس و جورجينا</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            font-family: sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .ascii {
+            color: #eee;
+            font-size: 12px;
+            line-height: 12px;
+            white-space: pre;
+        }
+
+        #game-box {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <pre class="ascii">
+ㅤㅤㅤ      ⣴⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⠂⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣦⠀
+⠀⠀⠀⠀⠀⠀⣴⣿⢿⣷⠒⠲⣾⣾⣿⣿
+⠀⠀⠀⠀⣴⣿⠟⠁⠀⢿⣿⠁⣿⣿⣿⠻⣿⣄⠀⠀⠀⠀
+⠀⠀⣠⡾⠟⠁⠀⠀⠀⢸⣿⣸⣿⣿⣿⣆⠙⢿⣷⡀⠀⠀
+⣰⡿⠋⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⠀⠀⠉⠻⣿⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣆⠂⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⡿⣿⣿⣿⣿⡄⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⠿⠟⠀⠀⠻⣿⣿⡇⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣾⡿⠃⠀⠀⠀⠀⠀⠘⢿⣿⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⣰⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣷⡀⠀⠀
+⠀⠀⠀⠀⢠⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣧⠀⠀
+⠀⠀⠀⢀⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣆⠀
+⠀⠀⠠⢾⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣷⡤⠄
+        </pre>
+
+        <div id="game-box">
+            <h2 id="text">مرحبا بك في منزل كريستيانو رونالدو.</h2>
+            <button onclick="startGame()">ابدأ اللعبة</button>
+        </div>
+    </div>
+
+    <script>
+        function startGame() {
+            document.getElementById("text").innerHTML =
+                "مهمتك هي الحصول على صورة لجورجينا دون ان يتم القبض عليك من طرف كريس.<br><br>ادخل من الباب الرئيسي؟";
+
+            showChoices(["نعم", "لا"], step1);
+        }
+
+        function showChoices(options, callback) {
+            let box = document.getElementById("game-box");
+            box.innerHTML = "";
+            let text = document.createElement("h2");
+            text.id = "text";
+            box.appendChild(text);
+
+            options.forEach(op => {
+                let btn = document.createElement("button");
+                btn.innerText = op;
+                btn.onclick = () => callback(op);
+                box.appendChild(btn);
+            });
+        }
+
+        function step1(choice) {
+            if (choice === "نعم") {
+                lose("تم القبض عليك من قبل كريس! حاول مرة اخرى.");
+            } else {
+                document.getElementById("text").innerHTML =
+                    "لقد ذهبت خلف منزل كريس. هل تريد الدخول من نافذة الحمام؟";
+
+                showChoices(["نعم", "لا"], step2);
+            }
+        }
+
+        function step2(choice) {
+            if (choice === "نعم") {
+                document.getElementById("text").innerHTML =
+                    "دخلت منزل كريس! أمامك غرفتان، أي واحدة تختار؟";
+
+                showChoices(["الغرفة 1", "الغرفة 2"], step3);
+            } else {
+                lose("ما دخلت البيت… وتم القبض عليك!");
+            }
+        }
+
+        function step3(choice) {
+            if (choice === "الغرفة 1") {
+                document.getElementById("text").innerHTML =
+                    "مبرووووك!! أنت الآن داخل غرفة جورجينا! التقط الصورة؟";
+
+                showChoices(["التقاط الصورة"], win);
+            } else {
+                lose("تم القبض عليك من قبل كريس!");
+            }
+        }
+
+        function win() {
+            document.getElementById("text").innerHTML =
+                "فزت في اللعبة دون أن يتم القبض عليك من قبل كريس! 🎉<br><br>حقوق ويسكر!!!";
+
+            document.getElementById("game-box").innerHTML = document.getElementById("text").outerHTML;
+        }
+
+        function lose(msg) {
+            document.getElementById("text").innerHTML = msg;
+            showChoices(["إعادة اللعب"], startGame);
+        }
+    </script>
+</body>
+</html>
